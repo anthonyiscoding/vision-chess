@@ -20,12 +20,7 @@ poetry install
 ```
 
 ## Usage
-1. You'll need to get some pgn files and place them in a folder (ex. `data/pgn`)
-
-    ```bash
-    mkdir -p data/pgn && mkdir -p data/training && mkdir -p data/validation
-    ```
-    (Note: You can place the pgn files where you want but the next step expects there to be a `training` and `validation` directory within the output directory you specify)
+1. You'll need to get some pgn files and place them in a folder (ex. `data/pgn`).
 
 2. Then process these into numpy arrays using `pgn_to_npy.py`. This example uses `poetry` but use whichever package/environment manager you like.
 
@@ -33,10 +28,10 @@ poetry install
     $(poetry env activate)
     python vision/pgn_to_npy.py --input ./data/pgn --output-dir ./data
     ```
-    (Note: The search for PGN files isn't recursive, it will only look at the top level of the directory. There is also no progress output just yet.)
+    (Note: The search for PGN files isn't recursive, it will only look at the top level of the directory.)
     
 
-3. Then run the model, you can also adjust most hyperparameters in `config.yaml`
+3. Then run the model, you can also adjust most hyperparameters in `config.yaml` or use your own custom one and specify it with `--model CONFIG`. Run `python vision/main.py fit --help` to see all the subcommands.
 
     ```bash
     python vision/main.py
@@ -64,10 +59,10 @@ poetry install
     ```
 
 ## Rationale
-LLMs are mostly produced with autoregressive transformer models but transformers are not LLMs. Transformer models simply take a current state of tokens and produce the next most likely token in the series. It's at least possible that these models would apply to predicted other ordered sequences when those sequences have relationships between each other.
+LLMs are mostly produced with autoregressive transformer models but transformers are not LLMs. Transformer models simply take a current state of tokens and produce the next most likely token in the series. It's at least possible that these models would apply to predicting other ordered sequences when those sequences have relationships between each other.
 
 ## But Why?
-This is mostly a learning exercise for me. I don't know enough about every type of machine learning model and I've intentionally avoided learning about chess-related models for the time being so that I can focus on transformer models. To the best of my knowledge LLMs with chess haven't been explored yet beyond trying to get ChatGPT to play chess and I thought it would be fun to explore the possibility of more practical applications.
+This is mostly a hobby experiment for me. I want to learn more about machine learning and this seemed like a fun thing to try. To the best of my knowledge LLMs with chess haven't been explored yet beyond trying to get text generating LLMs like ChatGPT or Gemini to play it; so I thought it would be fun to explore the possibility of more novel LLM applications.
 
 ## Performance
 Further improvements and bugfixes to the model suggest that with enough training data, a large enough model, and a robust tokenization scheme (still experimenting) it may learn to generalize well.
@@ -80,4 +75,4 @@ Further improvements and bugfixes to the model suggest that with enough training
 
 # Caveats / Limitations
 
-The current tokenization scheme is based on UCI move instructions from the start of a standard chess game. As such it likely won't be any good at playing Chess variants like Chess960. This tokenization scheme also makes dropout ineffective. It may change in the future as the model evolves.
+The current tokenization scheme is based on UCI move instructions from the start of a standard chess game. As such it likely won't be any good at playing Chess variants like Chess960. The strict dependency between current and past moves may also make dropout ineffective (I haven't tested this yet). The tokenization scheme may change in the future as the model evolves.
