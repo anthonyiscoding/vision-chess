@@ -31,10 +31,10 @@ poetry install
     (Note: The search for PGN files isn't recursive, it will only look at the top level of the directory.)
     
 
-3. Then run the model, you can also adjust most hyperparameters in `config.yaml` or use your own custom one and specify it with `--model CONFIG`. Run `python vision/main.py fit --help` to see all the subcommands.
+3. Then run the model, you can also adjust most hyperparameters in `config.yaml` or use your own custom one and specify it with the `--model CONFIG` flag. Run `python vision/main.py --help` to see all the subcommands.
 
     ```bash
-    python vision/main.py
+    python vision/main.py fit
     ```
 
 4. The model will run and automatically save any epochs that perform better than the last best epoch. You should see [pytorch-lightning](https://lightning.ai/) output like:
