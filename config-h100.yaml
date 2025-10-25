@@ -1,18 +1,18 @@
 model:
-  emb_dim: 512
-  hidden_dim: 1365  # emb_dim * 2.67
-  num_heads: 8
+  emb_dim: 1024
+  hidden_dim: 2734  # emb_dim * 2.67
+  num_heads: 16
   qkv_bias: true
   max_seq_len: 410
   attn_dropout: 0.0
-  transformer_layers: 8
-  learning_rate: 1.0e-5
+  transformer_layers: 12
+  learning_rate: 1.0e-6
   scheduler_patience: 4
   reduce_lr_by: 0.5
   vocabulary_size: 20
 
 data:
-  batch_size: 1000
+  batch_size: 200
   max_seq_len: 410
 
 trainer:
