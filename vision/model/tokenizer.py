@@ -7,7 +7,7 @@ def _flip(dictionary: dict):
 
     flipped = {}
     for k, v in dictionary.items():
-        if v not in dictionary:
+        if v not in flipped:
             flipped[v] = k
 
     return flipped
