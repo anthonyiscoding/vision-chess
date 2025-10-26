@@ -229,3 +229,4 @@ custom-settings.toml
 logs/
 .github
 logs-*/
+bug_investigation.py

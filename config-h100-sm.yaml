@@ -1,0 +1,58 @@
+model:
+  emb_dim: 1536
+  hidden_dim: 4102  # emb_dim * 2.67
+  num_heads: 16
+  qkv_bias: true
+  max_seq_len: 410
+  attn_dropout: 0.1
+  transformer_layers: 16
+  learning_rate: 3.0e-6 # increased learning rate
+  scheduler_patience: 6 # increased patience
+  reduce_lr_by: 0.5
+  vocabulary_size: 20
+
+data:
+  batch_size: 120
+  max_seq_len: 410
+
+trainer:
+  max_epochs: 50
+  accelerator: auto
+  devices: auto
+  precision: "16-mixed"
+  gradient_clip_val: 1.0
+  log_every_n_steps: 50
+  val_check_interval: 0.25
+  limit_train_batches: 0.25
+  limit_val_batches: 0.25
+
+
+  callbacks:
+    - class_path: lightning.pytorch.callbacks.ModelCheckpoint
+      init_args:
+        dirpath: "models/"
+        filename: "model-{epoch:02d}-{val_loss:.3f}"
+        monitor: "val_loss"
+        mode: "min"
+        save_top_k: 2
+        save_last: "link"
+        every_n_epochs: 1
+        save_on_train_epoch_end: True   
+
+    - class_path: lightning.pytorch.callbacks.EarlyStopping
+      init_args:
+        monitor: "val_loss"
+        patience: 2
+        mode: "min"
+        stopping_threshold: 1e-6
+        verbose: true
+
+  logger:
+    - class_path: lightning.pytorch.loggers.TensorBoardLogger
+      init_args:
+        save_dir: "logs"
+        name: "default"
+    - class_path: lightning.pytorch.loggers.mlflow.MLFlowLogger
+      init_args:
+        experiment_name: "h100-config"
+        save_dir: "logs-mlflow"
